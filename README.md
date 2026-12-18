@@ -12,6 +12,36 @@
 - The root-level `main.py` and `train_model.py` are small launchers. Keep using
   the commands below; they forward to the organized source files.
 
+## Datasets (not included in this repository)
+
+The datasets are not stored in this repository because of their size and
+because their licensing and attribution terms are set by each provider.
+
+- **To only run the webcam application** (`python3 main.py`), you do not need
+  any dataset. The trained eye, mouth, and phone-detection models are already in
+  `models/`.
+- **To re-train a model or repeat an experiment**, download the matching dataset
+  yourself and place it in the project root with exactly the folder name shown
+  below. The training commands only read these existing folders; they do not
+  download anything, and they fail if the folder is missing.
+
+| Folder name | Used by | Where to download |
+|---|---|---|
+| `train/` (with `Closed/`, `Open/`, `yawn/`, `no_yawn/`) | `python3 train_model.py` | [Drowsiness Dataset (Kaggle)](https://www.kaggle.com/datasets/dheerajperumandla/drowsiness-dataset) |
+| `mrlEyes_2018_01/` | `python3 train_model.py --mrl-eyes` | [MRL Eye Dataset](https://mrl.cs.vsb.cz/eyedataset/) |
+| `UTA-RLDD Face Cropped Video/` | `python3 train_model.py --uta-videos` | [UTA-RLDD Face Cropped Video (Kaggle)](https://www.kaggle.com/datasets/mathiasviborg/uta-rldd-videos-croppedby-faces) |
+
+Steps:
+
+1. Download the dataset from the link above.
+2. Extract it and put the folder in the project root with the exact name from
+   the table.
+3. Run the matching command from the sections below.
+
+The large experiment models (`models/experiments/*.joblib`) are not included
+either; the commands below re-create them. Please check each provider's terms
+before redistributing any dataset, and cite the datasets when you use them.
+
 ## Train the image models
 
 From this folder, run:
@@ -74,6 +104,8 @@ retraining. In `app/config.py`, set `USE_MRL_EYE_CLASSIFIER = True` and leave
 `USE_EYE_CLASSIFIER = False`. The model loads from
 `models/experiments/mrl_eye_state_svm_histgb.joblib`; if it is missing or
 incompatible, startup reports an error instead of silently switching models.
+This `.joblib` file is not included in the repository, so run
+`python3 train_model.py --mrl-eyes --alternative-method` first to create it.
 The webcam eye crops use the same HOG feature extraction as training. Closed-eye
 decisions are still fused with calibrated EAR to avoid relying on the image
 model alone. To return to the existing EAR-only live detection, set
@@ -128,7 +160,8 @@ none are loaded by the live app. The UTA models remain research-only.
 
 ## Run the webcam application
 
-After training, run:
+Training is optional: the trained models are already included in `models/`.
+Run:
 
 ```bash
 python3 main.py
