@@ -1,0 +1,65 @@
+{
+  "dataset": "/Users/bezilya/Desktop/Real Time Driver Drowsiness Detection with 3D Spatial Audio Alerts/mrlEyes_2018_01",
+  "label_source": "fifth underscore-separated filename field; 0=closed, 1=open",
+  "images": 84898,
+  "subjects": 37,
+  "feature_extractor": "32x32 HOG",
+  "participants": [
+    "s0001",
+    "s0002",
+    "s0003",
+    "s0004",
+    "s0005",
+    "s0006",
+    "s0007",
+    "s0008",
+    "s0009",
+    "s0010",
+    "s0011",
+    "s0012",
+    "s0013",
+    "s0014",
+    "s0015",
+    "s0016",
+    "s0017",
+    "s0018",
+    "s0019",
+    "s0020",
+    "s0021",
+    "s0022",
+    "s0023",
+    "s0024",
+    "s0025",
+    "s0026",
+    "s0027",
+    "s0028",
+    "s0029",
+    "s0030",
+    "s0031",
+    "s0032",
+    "s0033",
+    "s0034",
+    "s0035",
+    "s0036",
+    "s0037"
+  ],
+  "model": "OpenCV linear SVM with 32x32 HOG features",
+  "cross_validation": "5-fold GroupKFold by participant",
+  "test_metrics": {
+    "accuracy": 0.7057999010577399,
+    "classes": {
+      "negative": {
+        "precision": 0.7035286780051335,
+        "recall": 0.6991846659991418,
+        "f1": 0.7013499455956381,
+        "support": 41946
+      },
+      "positive": {
+        "precision": 0.7079910208048876,
+        "recall": 0.7122601974296889,
+        "f1": 0.7101191926929191,
+        "support": 42952
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": "OpenCV linear SVM with 32x32 HOG features",
+  "dataset": "/Users/bezilya/Desktop/Real Time Driver Drowsiness Detection with 3D Spatial Audio Alerts/train",
+  "classes": {
+    "no_yawn": 0,
+    "yawn": 1
+  },
+  "image_counts": {
+    "no_yawn": {
+      "loaded": 724,
+      "skipped_no_face": 1
+    },
+    "yawn": {
+      "loaded": 722,
+      "skipped_no_face": 1
+    }
+  },
+  "skipped_examples": {
+    "no_yawn": [
+      "94.jpg"
+    ],
+    "yawn": [
+      "352.jpg"
+    ]
+  },
+  "split": "stratified random split, 75% train / 25% test, seed 42",
+  "test_metrics": {
+    "accuracy": 0.9889196675900277,
+    "classes": {
+      "negative": {
+        "precision": 0.994413407821229,
+        "recall": 0.9834254143646409,
+        "f1": 0.9888888888888889,
+        "support": 181
+      },
+      "positive": {
+        "precision": 0.9835164835164835,
+        "recall": 0.9944444444444445,
+        "f1": 0.9889502762430938,
+        "support": 180
+      }
+    }
+  }
+}

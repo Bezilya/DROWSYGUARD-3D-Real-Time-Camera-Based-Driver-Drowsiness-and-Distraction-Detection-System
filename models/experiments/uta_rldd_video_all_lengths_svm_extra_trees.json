@@ -1,0 +1,154 @@
+{
+  "dataset": "/Users/bezilya/Desktop/Real Time Driver Drowsiness Detection with 3D Spatial Audio Alerts/UTA-RLDD Face Cropped Video",
+  "source": "UTA-RLDD Videos Cropped By Faces; all duration folders",
+  "label_source": "video parent directory; 0=non-drowsy, 10=drowsy",
+  "frame_sampling_hz": 1.0,
+  "video_counts": {
+    "loaded": 28129,
+    "skipped_too_few_faces": 7,
+    "by_duration": {
+      "len5": {
+        "found": 14149,
+        "loaded": 14142,
+        "skipped_too_few_faces": 7
+      },
+      "len10": {
+        "found": 7049,
+        "loaded": 7049,
+        "skipped_too_few_faces": 0
+      },
+      "len20": {
+        "found": 3502,
+        "loaded": 3502,
+        "skipped_too_few_faces": 0
+      },
+      "len30": {
+        "found": 2300,
+        "loaded": 2300,
+        "skipped_too_few_faces": 0
+      },
+      "len60": {
+        "found": 1136,
+        "loaded": 1136,
+        "skipped_too_few_faces": 0
+      }
+    }
+  },
+  "skipped_examples": [
+    "/Users/bezilya/Desktop/Real Time Driver Drowsiness Detection with 3D Spatial Audio Alerts/UTA-RLDD Face Cropped Video/len5/08/10/08_10_9_02.mp4",
+    "/Users/bezilya/Desktop/Real Time Driver Drowsiness Detection with 3D Spatial Audio Alerts/UTA-RLDD Face Cropped Video/len5/11/0/11_0_9_06.mp4",
+    "/Users/bezilya/Desktop/Real Time Driver Drowsiness Detection with 3D Spatial Audio Alerts/UTA-RLDD Face Cropped Video/len5/15/10/15_10_6_01.mp4",
+    "/Users/bezilya/Desktop/Real Time Driver Drowsiness Detection with 3D Spatial Audio Alerts/UTA-RLDD Face Cropped Video/len5/15/10/15_10_6_03.mp4",
+    "/Users/bezilya/Desktop/Real Time Driver Drowsiness Detection with 3D Spatial Audio Alerts/UTA-RLDD Face Cropped Video/len5/15/10/15_10_7_07.mp4",
+    "/Users/bezilya/Desktop/Real Time Driver Drowsiness Detection with 3D Spatial Audio Alerts/UTA-RLDD Face Cropped Video/len5/15/10/15_10_7_08.mp4",
+    "/Users/bezilya/Desktop/Real Time Driver Drowsiness Detection with 3D Spatial Audio Alerts/UTA-RLDD Face Cropped Video/len5/37/10/37_10_1_01.mp4"
+  ],
+  "subjects": 60,
+  "participants": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60"
+  ],
+  "feature_names": [
+    "mean",
+    "std",
+    "p10",
+    "p25",
+    "median",
+    "p75",
+    "p90",
+    "state_fraction",
+    "state_transition_rate",
+    "longest_state_run_fraction",
+    "normalized_time_slope",
+    "mean",
+    "std",
+    "p10",
+    "p25",
+    "median",
+    "p75",
+    "p90",
+    "state_fraction",
+    "state_transition_rate",
+    "longest_state_run_fraction",
+    "normalized_time_slope",
+    "face_detection_fraction"
+  ],
+  "model": "extra_trees",
+  "cross_validation": "5-fold GroupKFold by participant",
+  "test_metrics": {
+    "accuracy": 0.6019055067723702,
+    "classes": {
+      "negative": {
+        "precision": 0.5950956159750228,
+        "recall": 0.6478544115564367,
+        "f1": 0.6203553024138867,
+        "support": 14122
+      },
+      "positive": {
+        "precision": 0.6101136809094473,
+        "recall": 0.5555793531805526,
+        "f1": 0.5815708840893805,
+        "support": 14007
+      }
+    }
+  },
+  "deployment_recommendation": "not recommended: grouped cross-validation accuracy is below 80%"
+}

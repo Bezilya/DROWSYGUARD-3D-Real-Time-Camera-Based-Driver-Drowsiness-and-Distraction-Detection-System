@@ -1,0 +1,10 @@
+.DS_Store
+.vscode/
+__pycache__/
+logs/
+last_camera.txt
+*.numbers
+UTA-RLDD*/
+mrlEyes_2018_01/
+train/
+models/experiments/*.joblib
